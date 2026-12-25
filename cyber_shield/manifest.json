@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "CyberShield Live Defense",
+  "version": "1.0",
+  "description": "Real-time Zero-Day Phishing & Credential Stealer Protection",
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:6007/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+   "action": {
+    "default_title": "CyberShield Guard"
+  }
+}
+ 

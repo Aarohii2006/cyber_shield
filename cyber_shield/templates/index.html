@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield - Phishing Detection Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">🛡️ CYBERSHIELD</h1>
+            <p class="subtitle">Deep Phishing, Typosquatting & Domain Age Scanner</p>
+        </div>
+
+        <form method="POST" action="/" class="scan-form">
+            <label for="url">Enter Target URL to Scan:</label>
+            <div class="input-group">
+                <input type="text" id="url" name="url" placeholder="https://example.com" required value="{{ result.url if result else '' }}">
+                <button type="submit">ANALYZE URL</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <div class="score-card {{ result.badge_class }}">
+                <div class="score-value">{{ result.score }}%</div>
+                <div class="score-title">Threat Score: {{ result.risk_level }}</div>
+            </div>
+
+            <div class="details-section">
+                <h3>🔍 Security Signals</h3>
+                <ul class="reasons-list">
+                    {% for reason in result.reasons %}
+                        <li>{{ reason }}</li>
+                    {% endfor %}
+                </ul>
+
+                {% if result.redirects and result.redirects|length > 1 %}
+                <h3>🔀 Redirect Path</h3>
+                <ol class="redirect-list">
+                    {% for step in result.redirects %}
+                        <li><code>{{ step }}</code></li>
+                    {% endfor %}
+                </ol>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
